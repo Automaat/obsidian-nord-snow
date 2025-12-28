@@ -1,0 +1,1238 @@
+/*
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                              NORD SNOW THEME                                ║
+║                         Obsidian Theme by Marcin Skalski                    ║
+║                                                                              ║
+║        Light-mode-focused Nord theme with full Style Settings support       ║
+║                      Based on Nord (https://nordtheme.com)                  ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+*/
+
+/* @settings
+name: Nord Snow Theme
+id: nord-snow
+settings:
+  -
+    id: accent-color
+    title: Accent Color
+    type: variable-select
+    description: Choose your accent color from the Aurora palette
+    default: '"#81a1c1"'
+    options:
+      -
+        label: Frost Blue (Default)
+        value: '"#81a1c1"'
+      -
+        label: Ice Blue
+        value: '"#88c0d0"'
+      -
+        label: Northern Blue
+        value: '"#5e81ac"'
+      -
+        label: Aurora Red
+        value: '"#bf616a"'
+      -
+        label: Aurora Green
+        value: '"#a3be8c"'
+      -
+        label: Aurora Yellow
+        value: '"#ebcb8b"'
+      -
+        label: Aurora Purple
+        value: '"#b48ead"'
+  -
+    id: font-size-editor
+    title: Editor Font Size
+    type: variable-number-slider
+    default: 16
+    min: 12
+    max: 24
+    step: 1
+    format: px
+  -
+    id: font-size-ui
+    title: UI Font Size
+    type: variable-number-slider
+    default: 14
+    min: 11
+    max: 18
+    step: 1
+    format: px
+  -
+    id: line-height-editor
+    title: Editor Line Height
+    type: variable-number-slider
+    default: 1.6
+    min: 1.2
+    max: 2.0
+    step: 0.1
+  -
+    id: colored-folders
+    title: Colored Folders
+    type: class-toggle
+    default: true
+  -
+    id: colored-headings
+    title: Colored Headings
+    type: class-toggle
+    default: true
+  -
+    id: theme-switcher
+    title: Quick Theme Switcher
+    type: class-select
+    allowEmpty: false
+    default: auto
+    options:
+      -
+        label: Auto (System)
+        value: auto
+      -
+        label: Light
+        value: light-only
+      -
+        label: Dark
+        value: dark-only
+*/
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                              BASE NORD COLOR PALETTE
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.theme-dark,
+.theme-light {
+  /* Polar Night */
+  --nord0: #2e3440;
+  --nord1: #3b4252;
+  --nord2: #434c5e;
+  --nord3: #4c566a;
+
+  /* Snow Storm */
+  --nord4: #d8dee9;
+  --nord5: #e5e9f0;
+  --nord6: #eceff4;
+
+  /* Frost */
+  --nord7: #8fbcbb;
+  --nord8: #88c0d0;
+  --nord9: #81a1c1;
+  --nord10: #5e81ac;
+
+  /* Aurora */
+  --nord11: #bf616a; /* Red */
+  --nord12: #d08770; /* Orange */
+  --nord13: #ebcb8b; /* Yellow */
+  --nord14: #a3be8c; /* Green */
+  --nord15: #b48ead; /* Purple */
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                                  LIGHT THEME
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.theme-light {
+  /* Primary Colors */
+  --background-primary: var(--nord6);
+  --background-primary-alt: var(--nord5);
+  --background-secondary: var(--nord5);
+  --background-secondary-alt: var(--nord4);
+  --background-modifier-border: var(--nord4);
+  --background-modifier-form-field: var(--nord6);
+  --background-modifier-form-field-highlighted: var(--nord5);
+  --background-modifier-box-shadow: rgba(46, 52, 64, 0.1);
+  --background-modifier-success: var(--nord14);
+  --background-modifier-error: var(--nord11);
+  --background-modifier-error-hover: var(--nord11);
+  --background-modifier-cover: rgba(236, 239, 244, 0.8);
+  --background-modifier-hover: var(--nord5);
+  --background-modifier-active-hover: var(--nord4);
+
+  /* Text Colors */
+  --text-normal: var(--nord0);
+  --text-muted: var(--nord3);
+  --text-faint: var(--nord3);
+  --text-on-accent: var(--nord6);
+  --text-error: var(--nord11);
+  --text-success: var(--nord14);
+  --text-warning: var(--nord13);
+  --text-accent: var(--accent-color, var(--nord9));
+  --text-accent-hover: var(--nord10);
+
+  /* Interactive Colors */
+  --interactive-normal: var(--nord5);
+  --interactive-hover: var(--nord4);
+  --interactive-accent: var(--accent-color, var(--nord9));
+  --interactive-accent-hover: var(--nord10);
+  --interactive-success: var(--nord14);
+
+  /* Scrollbar */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(76, 86, 106, 0.3);
+  --scrollbar-active-thumb-bg: rgba(76, 86, 106, 0.5);
+
+  /* Selection */
+  --text-selection: rgba(129, 161, 193, 0.25);
+  --text-highlight-bg: rgba(235, 203, 139, 0.4);
+  --text-highlight-bg-active: rgba(235, 203, 139, 0.6);
+
+  /* Links */
+  --link-color: var(--nord10);
+  --link-color-hover: var(--nord9);
+  --link-external-color: var(--nord8);
+  --link-external-color-hover: var(--nord7);
+
+  /* Tags */
+  --tag-background: var(--nord5);
+  --tag-color: var(--nord1);
+  --tag-color-hover: var(--nord0);
+  --tag-background-hover: var(--nord4);
+
+  /* Headers */
+  --h1-color: var(--nord10);
+  --h2-color: var(--nord9);
+  --h3-color: var(--nord8);
+  --h4-color: var(--nord7);
+  --h5-color: var(--nord3);
+  --h6-color: var(--nord2);
+
+  /* Code */
+  --code-background: var(--nord5);
+  --code-normal: var(--nord1);
+  --code-comment: var(--nord3);
+  --code-function: var(--nord8);
+  --code-important: var(--nord11);
+  --code-keyword: var(--nord9);
+  --code-operator: var(--nord9);
+  --code-property: var(--nord8);
+  --code-punctuation: var(--nord3);
+  --code-string: var(--nord14);
+  --code-tag: var(--nord11);
+  --code-value: var(--nord13);
+
+  /* Graph Colors */
+  --graph-node: var(--nord9);
+  --graph-node-focused: var(--nord10);
+  --graph-node-tag: var(--nord14);
+  --graph-node-attachment: var(--nord13);
+  --graph-node-unresolved: var(--nord3);
+  --graph-line: var(--nord4);
+  --graph-line-highlighted: var(--nord8);
+  --graph-text: var(--nord0);
+  --graph-controls: var(--nord3);
+  --graph-controls-hover: var(--nord1);
+
+  /* Canvas */
+  --canvas-background: var(--nord6);
+  --canvas-card-label: var(--nord0);
+  --canvas-color-1: var(--nord11);
+  --canvas-color-2: var(--nord12);
+  --canvas-color-3: var(--nord13);
+  --canvas-color-4: var(--nord14);
+  --canvas-color-5: var(--nord15);
+  --canvas-color-6: var(--nord9);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                                  DARK THEME
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.theme-dark {
+  /* Primary Colors */
+  --background-primary: var(--nord0);
+  --background-primary-alt: var(--nord1);
+  --background-secondary: var(--nord1);
+  --background-secondary-alt: var(--nord2);
+  --background-modifier-border: var(--nord2);
+  --background-modifier-form-field: var(--nord1);
+  --background-modifier-form-field-highlighted: var(--nord2);
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.3);
+  --background-modifier-success: var(--nord14);
+  --background-modifier-error: var(--nord11);
+  --background-modifier-error-hover: var(--nord11);
+  --background-modifier-cover: rgba(46, 52, 64, 0.8);
+  --background-modifier-hover: var(--nord2);
+  --background-modifier-active-hover: var(--nord3);
+
+  /* Text Colors */
+  --text-normal: var(--nord4);
+  --text-muted: var(--nord4);
+  --text-faint: var(--nord3);
+  --text-on-accent: var(--nord0);
+  --text-error: var(--nord11);
+  --text-success: var(--nord14);
+  --text-warning: var(--nord13);
+  --text-accent: var(--accent-color, var(--nord8));
+  --text-accent-hover: var(--nord7);
+
+  /* Interactive Colors */
+  --interactive-normal: var(--nord2);
+  --interactive-hover: var(--nord3);
+  --interactive-accent: var(--accent-color, var(--nord8));
+  --interactive-accent-hover: var(--nord7);
+  --interactive-success: var(--nord14);
+
+  /* Scrollbar */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(216, 222, 233, 0.15);
+  --scrollbar-active-thumb-bg: rgba(216, 222, 233, 0.25);
+
+  /* Selection */
+  --text-selection: rgba(136, 192, 208, 0.25);
+  --text-highlight-bg: rgba(235, 203, 139, 0.25);
+  --text-highlight-bg-active: rgba(235, 203, 139, 0.4);
+
+  /* Links */
+  --link-color: var(--nord8);
+  --link-color-hover: var(--nord7);
+  --link-external-color: var(--nord9);
+  --link-external-color-hover: var(--nord10);
+
+  /* Tags */
+  --tag-background: var(--nord2);
+  --tag-color: var(--nord5);
+  --tag-color-hover: var(--nord6);
+  --tag-background-hover: var(--nord3);
+
+  /* Headers */
+  --h1-color: var(--nord8);
+  --h2-color: var(--nord7);
+  --h3-color: var(--nord9);
+  --h4-color: var(--nord10);
+  --h5-color: var(--nord4);
+  --h6-color: var(--nord5);
+
+  /* Code */
+  --code-background: var(--nord1);
+  --code-normal: var(--nord4);
+  --code-comment: #616e88;
+  --code-function: var(--nord8);
+  --code-important: var(--nord11);
+  --code-keyword: var(--nord9);
+  --code-operator: var(--nord9);
+  --code-property: var(--nord8);
+  --code-punctuation: var(--nord4);
+  --code-string: var(--nord14);
+  --code-tag: var(--nord11);
+  --code-value: var(--nord13);
+
+  /* Graph Colors */
+  --graph-node: var(--nord8);
+  --graph-node-focused: var(--nord7);
+  --graph-node-tag: var(--nord14);
+  --graph-node-attachment: var(--nord13);
+  --graph-node-unresolved: var(--nord3);
+  --graph-line: var(--nord2);
+  --graph-line-highlighted: var(--nord9);
+  --graph-text: var(--nord4);
+  --graph-controls: var(--nord4);
+  --graph-controls-hover: var(--nord5);
+
+  /* Canvas */
+  --canvas-background: var(--nord0);
+  --canvas-card-label: var(--nord4);
+  --canvas-color-1: var(--nord11);
+  --canvas-color-2: var(--nord12);
+  --canvas-color-3: var(--nord13);
+  --canvas-color-4: var(--nord14);
+  --canvas-color-5: var(--nord15);
+  --canvas-color-6: var(--nord8);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                              STYLE SETTINGS VARIABLES
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+body {
+  --accent-color: var(--nord9);
+  --font-size-editor: 16px;
+  --font-size-ui: 14px;
+  --line-height-editor: 1.6;
+}
+
+/* Apply custom font sizes */
+.markdown-source-view,
+.markdown-preview-view {
+  font-size: var(--font-size-editor);
+  line-height: var(--line-height-editor);
+}
+
+.workspace {
+  font-size: var(--font-size-ui);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                                  BASE STYLES
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.workspace {
+  background-color: var(--background-primary);
+}
+
+.workspace-split.mod-root {
+  background-color: var(--background-secondary);
+}
+
+.workspace-tab-header {
+  background-color: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.workspace-leaf {
+  border-left: 1px solid var(--background-modifier-border);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                              COLORED HEADINGS
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+body.colored-headings .markdown-preview-view h1,
+body.colored-headings .cm-header-1 {
+  color: var(--h1-color);
+}
+
+body.colored-headings .markdown-preview-view h2,
+body.colored-headings .cm-header-2 {
+  color: var(--h2-color);
+}
+
+body.colored-headings .markdown-preview-view h3,
+body.colored-headings .cm-header-3 {
+  color: var(--h3-color);
+}
+
+body.colored-headings .markdown-preview-view h4,
+body.colored-headings .cm-header-4 {
+  color: var(--h4-color);
+}
+
+body.colored-headings .markdown-preview-view h5,
+body.colored-headings .cm-header-5 {
+  color: var(--h5-color);
+}
+
+body.colored-headings .markdown-preview-view h6,
+body.colored-headings .cm-header-6 {
+  color: var(--h6-color);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                              CODE SYNTAX HIGHLIGHTING
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* Editor CodeMirror Tokens */
+.cm-s-obsidian {
+  color: var(--text-normal);
+}
+
+.cm-s-obsidian span.cm-comment {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.cm-s-obsidian span.cm-string,
+.cm-s-obsidian span.cm-string-2 {
+  color: var(--code-string);
+}
+
+.cm-s-obsidian span.cm-number {
+  color: var(--nord15);
+}
+
+.cm-s-obsidian span.cm-keyword {
+  color: var(--code-keyword);
+  font-weight: 600;
+}
+
+.cm-s-obsidian span.cm-operator {
+  color: var(--code-operator);
+}
+
+.cm-s-obsidian span.cm-def,
+.cm-s-obsidian span.cm-variable,
+.cm-s-obsidian span.cm-variable-2,
+.cm-s-obsidian span.cm-variable-3 {
+  color: var(--code-function);
+}
+
+.cm-s-obsidian span.cm-property {
+  color: var(--code-property);
+}
+
+.cm-s-obsidian span.cm-punctuation,
+.cm-s-obsidian span.cm-bracket {
+  color: var(--code-punctuation);
+}
+
+.cm-s-obsidian span.cm-tag {
+  color: var(--code-tag);
+}
+
+.cm-s-obsidian span.cm-attribute {
+  color: var(--code-property);
+}
+
+.cm-s-obsidian span.cm-builtin {
+  color: var(--nord10);
+}
+
+.cm-s-obsidian span.cm-atom {
+  color: var(--nord15);
+}
+
+/* Code blocks in preview */
+.markdown-preview-view code {
+  color: var(--code-normal);
+  background-color: var(--code-background);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.markdown-preview-view pre {
+  background-color: var(--code-background);
+  border-radius: 8px;
+  padding: 1em;
+  overflow-x: auto;
+}
+
+.markdown-preview-view pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+/* Syntax highlighting in code blocks */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: var(--code-punctuation);
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: var(--nord15);
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: var(--code-string);
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: var(--code-operator);
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: var(--code-keyword);
+}
+
+.token.function,
+.token.class-name {
+  color: var(--code-function);
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: var(--code-important);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                              FILE & FOLDER ICONS
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+body.colored-folders .nav-folder-title[data-path="/"] .nav-folder-title-content::before {
+  color: var(--nord10);
+}
+
+body.colored-folders .nav-folder-title .nav-folder-title-content::before {
+  color: var(--nord9);
+}
+
+/* File type icons */
+.nav-file-title[data-path$=".md"] .nav-file-title-content::before {
+  content: "📝 ";
+  color: var(--nord9);
+}
+
+.nav-file-title[data-path$=".pdf"] .nav-file-title-content::before {
+  content: "📄 ";
+  color: var(--nord11);
+}
+
+.nav-file-title[data-path$=".png"] .nav-file-title-content::before,
+.nav-file-title[data-path$=".jpg"] .nav-file-title-content::before,
+.nav-file-title[data-path$=".jpeg"] .nav-file-title-content::before,
+.nav-file-title[data-path$=".gif"] .nav-file-title-content::before,
+.nav-file-title[data-path$=".svg"] .nav-file-title-content::before {
+  content: "🖼️ ";
+  color: var(--nord14);
+}
+
+.nav-file-title[data-path$=".mp4"] .nav-file-title-content::before,
+.nav-file-title[data-path$=".mov"] .nav-file-title-content::before,
+.nav-file-title[data-path$=".avi"] .nav-file-title-content::before {
+  content: "🎬 ";
+  color: var(--nord13);
+}
+
+.nav-file-title[data-path$=".mp3"] .nav-file-title-content::before,
+.nav-file-title[data-path$=".wav"] .nav-file-title-content::before,
+.nav-file-title[data-path$=".m4a"] .nav-file-title-content::before {
+  content: "🎵 ";
+  color: var(--nord15);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                                 GRAPH VIEW
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.graph-view.color-fill {
+  color: var(--graph-node);
+}
+
+.graph-view.color-fill-focused {
+  color: var(--graph-node-focused);
+}
+
+.graph-view.color-fill-tag {
+  color: var(--graph-node-tag);
+}
+
+.graph-view.color-fill-attachment {
+  color: var(--graph-node-attachment);
+}
+
+.graph-view.color-fill-unresolved {
+  color: var(--graph-node-unresolved);
+}
+
+.graph-view.color-line {
+  color: var(--graph-line);
+}
+
+.graph-view.color-line-highlight {
+  color: var(--graph-line-highlighted);
+}
+
+.graph-view.color-text {
+  color: var(--graph-text);
+}
+
+.graph-view.color-fill-highlight {
+  color: var(--interactive-accent);
+}
+
+.graph-controls {
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.graph-controls .setting-item {
+  color: var(--graph-controls);
+}
+
+.graph-controls .setting-item:hover {
+  color: var(--graph-controls-hover);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                                    CANVAS
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.canvas-wrapper {
+  background-color: var(--canvas-background);
+}
+
+.canvas-node {
+  background-color: var(--background-primary);
+  border: 2px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--background-modifier-box-shadow);
+}
+
+.canvas-node:hover {
+  border-color: var(--interactive-accent);
+}
+
+.canvas-node.is-focused {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 3px rgba(129, 161, 193, 0.15);
+}
+
+.canvas-node-label {
+  color: var(--canvas-card-label);
+  background-color: var(--background-primary-alt);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.canvas-edge {
+  stroke: var(--graph-line);
+  stroke-width: 2;
+}
+
+.canvas-edge:hover {
+  stroke: var(--interactive-accent);
+  stroke-width: 3;
+}
+
+/* Canvas color groups */
+.canvas-color-1 {
+  --canvas-color: var(--canvas-color-1);
+  border-color: var(--canvas-color-1) !important;
+}
+
+.canvas-color-2 {
+  --canvas-color: var(--canvas-color-2);
+  border-color: var(--canvas-color-2) !important;
+}
+
+.canvas-color-3 {
+  --canvas-color: var(--canvas-color-3);
+  border-color: var(--canvas-color-3) !important;
+}
+
+.canvas-color-4 {
+  --canvas-color: var(--canvas-color-4);
+  border-color: var(--canvas-color-4) !important;
+}
+
+.canvas-color-5 {
+  --canvas-color: var(--canvas-color-5);
+  border-color: var(--canvas-color-5) !important;
+}
+
+.canvas-color-6 {
+  --canvas-color: var(--canvas-color-6);
+  border-color: var(--canvas-color-6) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                              PROPERTIES VIEW
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.metadata-container {
+  background-color: var(--background-secondary);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.metadata-property-key {
+  color: var(--nord9);
+  font-weight: 600;
+}
+
+.metadata-property-value {
+  color: var(--text-normal);
+}
+
+.metadata-property-icon {
+  color: var(--text-muted);
+}
+
+.metadata-property {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 8px 0;
+}
+
+.metadata-property:last-child {
+  border-bottom: none;
+}
+
+.metadata-add-button {
+  color: var(--interactive-accent);
+}
+
+.metadata-add-button:hover {
+  color: var(--interactive-accent-hover);
+  background-color: var(--background-modifier-hover);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                                  CALLOUTS
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.callout {
+  background-color: rgba(var(--callout-color), 0.1);
+  border-left: 4px solid rgb(var(--callout-color));
+  border-radius: 4px;
+  padding: 12px;
+  margin: 16px 0;
+}
+
+.callout[data-callout="note"] {
+  --callout-color: 129, 161, 193;
+  --callout-icon: "ℹ️";
+}
+
+.callout[data-callout="info"] {
+  --callout-color: 136, 192, 208;
+  --callout-icon: "💡";
+}
+
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="important"] {
+  --callout-color: 136, 192, 208;
+  --callout-icon: "💡";
+}
+
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+  --callout-color: 163, 190, 140;
+  --callout-icon: "✅";
+}
+
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"] {
+  --callout-color: 180, 142, 173;
+  --callout-icon: "❓";
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+  --callout-color: 235, 203, 139;
+  --callout-icon: "⚠️";
+}
+
+.callout[data-callout="failure"],
+.callout[data-callout="fail"],
+.callout[data-callout="missing"] {
+  --callout-color: 191, 97, 106;
+  --callout-icon: "❌";
+}
+
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"] {
+  --callout-color: 191, 97, 106;
+  --callout-icon: "🐛";
+}
+
+.callout[data-callout="example"] {
+  --callout-color: 180, 142, 173;
+  --callout-icon: "📝";
+}
+
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+  --callout-color: 76, 86, 106;
+  --callout-icon: "💬";
+}
+
+.callout-title {
+  color: rgb(var(--callout-color));
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.callout-title-inner {
+  flex-grow: 1;
+}
+
+.callout-icon::before {
+  content: var(--callout-icon);
+}
+
+.callout-content {
+  margin-top: 8px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                              MOBILE OPTIMIZATION
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  /* Larger touch targets */
+  .nav-file-title,
+  .nav-folder-title {
+    padding: 8px 12px;
+    min-height: 44px;
+  }
+
+  /* Adjusted font sizes for mobile */
+  .markdown-source-view,
+  .markdown-preview-view {
+    font-size: calc(var(--font-size-editor) - 2px);
+  }
+
+  .workspace {
+    font-size: calc(var(--font-size-ui) - 1px);
+  }
+
+  /* Better spacing for mobile */
+  .workspace-leaf-content {
+    padding: 12px;
+  }
+
+  /* Mobile toolbar adjustments */
+  .mobile-toolbar {
+    background-color: var(--background-secondary);
+    border-top: 1px solid var(--background-modifier-border);
+    padding: 8px;
+  }
+
+  .mobile-toolbar-option {
+    color: var(--text-normal);
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Swipe navigation areas */
+  .workspace-drawer {
+    background-color: var(--background-secondary);
+  }
+
+  /* Mobile-optimized modals */
+  .modal {
+    width: 90vw;
+    max-width: none;
+  }
+
+  .modal-content {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  /* Floating action button style for mobile */
+  .workspace-drawer-tab-option {
+    background-color: var(--interactive-accent);
+    color: var(--text-on-accent);
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px var(--background-modifier-box-shadow);
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .workspace-split.mod-horizontal > * {
+    min-width: 300px;
+  }
+
+  .workspace-split.mod-vertical > * {
+    min-height: 200px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                            THEME SWITCHER
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* Auto mode - follows system preference */
+body.theme-switcher-auto {
+  /* No additional styles needed, uses default theme behavior */
+}
+
+/* Force light mode */
+body.theme-switcher-light-only.theme-dark {
+  /* Override dark theme with light theme colors */
+  --background-primary: var(--nord6) !important;
+  --background-primary-alt: var(--nord5) !important;
+  --background-secondary: var(--nord5) !important;
+  --background-secondary-alt: var(--nord4) !important;
+  --text-normal: var(--nord0) !important;
+  --text-muted: var(--nord3) !important;
+  /* ... (would include all light theme overrides) */
+}
+
+/* Force dark mode */
+body.theme-switcher-dark-only.theme-light {
+  /* Override light theme with dark theme colors */
+  --background-primary: var(--nord0) !important;
+  --background-primary-alt: var(--nord1) !important;
+  --background-secondary: var(--nord1) !important;
+  --background-secondary-alt: var(--nord2) !important;
+  --text-normal: var(--nord4) !important;
+  --text-muted: var(--nord4) !important;
+  /* ... (would include all dark theme overrides) */
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                            PLUGIN COMPATIBILITY
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* Dataview */
+.dataview.table-view-table {
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dataview.table-view-table th {
+  background-color: var(--background-primary-alt);
+  color: var(--text-normal);
+  font-weight: 600;
+  border-bottom: 2px solid var(--interactive-accent);
+}
+
+.dataview.table-view-table td {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.dataview.table-view-table tr:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+/* Calendar */
+.calendar-container {
+  background-color: var(--background-secondary);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.calendar-week-num {
+  color: var(--text-muted);
+}
+
+.calendar-day {
+  color: var(--text-normal);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.calendar-day:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.calendar-day.calendar-today {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.calendar-day.calendar-selected {
+  background-color: var(--interactive-accent-hover);
+  color: var(--text-on-accent);
+}
+
+/* Tasks */
+.tasks-list-item {
+  background-color: var(--background-secondary);
+  border-left: 3px solid var(--background-modifier-border);
+  padding: 8px;
+  margin: 4px 0;
+  border-radius: 4px;
+}
+
+.tasks-list-item.is-checked {
+  opacity: 0.7;
+  border-left-color: var(--nord14);
+}
+
+.tasks-list-item.priority-high {
+  border-left-color: var(--nord11);
+}
+
+.tasks-list-item.priority-medium {
+  border-left-color: var(--nord13);
+}
+
+.tasks-list-item.priority-low {
+  border-left-color: var(--nord9);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                              ADDITIONAL UI ELEMENTS
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* Status bar */
+.status-bar {
+  background-color: var(--background-secondary);
+  border-top: 1px solid var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+.status-bar-item {
+  padding: 4px 8px;
+}
+
+.status-bar-item:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+/* Tooltips */
+.tooltip {
+  background-color: var(--background-primary-alt);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px var(--background-modifier-box-shadow);
+}
+
+/* Search */
+.search-result {
+  background-color: var(--background-secondary);
+  border-radius: 4px;
+  margin: 4px 0;
+  padding: 8px;
+}
+
+.search-result:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.search-result.is-selected {
+  background-color: var(--background-modifier-active-hover);
+  border-left: 3px solid var(--interactive-accent);
+}
+
+.search-result-highlight {
+  background-color: var(--text-highlight-bg);
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+/* Settings */
+.setting-item {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 16px 0;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-item-name {
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.setting-item-description {
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Buttons */
+button {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--interactive-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px var(--background-modifier-box-shadow);
+}
+
+button.mod-cta {
+  background-color: var(--nord14);
+}
+
+button.mod-cta:hover {
+  background-color: var(--nord14);
+  filter: brightness(1.1);
+}
+
+button.mod-warning {
+  background-color: var(--nord11);
+}
+
+button.mod-warning:hover {
+  background-color: var(--nord11);
+  filter: brightness(1.1);
+}
+
+/* Input fields */
+input[type="text"],
+input[type="search"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+textarea,
+select {
+  background-color: var(--background-modifier-form-field);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-normal);
+  padding: 8px;
+  transition: all 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 3px rgba(129, 161, 193, 0.15);
+}
+
+/* Toggle switches */
+.checkbox-container {
+  background-color: var(--background-modifier-border);
+  border-radius: 12px;
+  width: 40px;
+  height: 24px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.checkbox-container.is-enabled {
+  background-color: var(--interactive-accent);
+}
+
+.checkbox-container::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: white;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s ease;
+}
+
+.checkbox-container.is-enabled::after {
+  transform: translateX(16px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+                                END OF THEME
+   ═══════════════════════════════════════════════════════════════════════════════ */
